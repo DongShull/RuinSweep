@@ -13,7 +13,14 @@ public class RuinSweep : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"InputCore"
+			"InputCore",
+			"AIModule",
+			"NavigationSystem"
 		});
+
+		if (Target.bBuildDeveloperTools || Target.Configuration != UnrealTargetConfiguration.Shipping)
+		{
+			PrivateDependencyModuleNames.Add("AutomationController");
+		}
 	}
 }

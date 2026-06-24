@@ -17,6 +17,7 @@ public:
 	ARuinSweepGameMode();
 
 	virtual void BeginPlay() override;
+	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
 
 	UFUNCTION(BlueprintCallable, Category = "RuinSweep")
 	void RegisterEnemyKill(int32 Points);
@@ -32,13 +33,10 @@ protected:
 	int32 WinScore = 30;
 
 	UPROPERTY(EditDefaultsOnly, Category = "RuinSweep")
-	int32 PointsPerKill = 10;
-
-	UPROPERTY(EditDefaultsOnly, Category = "RuinSweep")
 	int32 EnemyCount = 3;
 
 	UPROPERTY(EditDefaultsOnly, Category = "RuinSweep")
-	float SpawnRadius = 1200.f;
+	float SpawnRadius = 500.f;
 
 	UPROPERTY(VisibleAnywhere, Category = "RuinSweep")
 	int32 Score = 0;
@@ -46,7 +44,14 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "RuinSweep")
 	bool bMatchWon = false;
 
-	void SpawnArena(const FVector& Center);
+	FVector ArenaCenter = FVector(0.f, 0.f, 96.f);
+
+	void BuildArena();
+	void SpawnProp(UStaticMesh* Mesh, const FVector& Location, const FVector& Scale, const FRotator& Rotation = FRotator::ZeroRotator);
+	void SpawnEnemies();
+	FVector GetSpawnLocationOnGround(const FVector& HorizontalLocation) const;
 	void SpawnEnemyAt(const FVector& Location);
+	void ValidateRuntimeSetup();
+	void ValidateEnemyMovement();
 	void CheckVictory();
 };

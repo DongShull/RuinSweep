@@ -34,7 +34,10 @@ void ARuinSweepHUD::DrawHUD()
 	if (const ARuinSweepCharacter* Player = Cast<ARuinSweepCharacter>(GetOwningPawn()))
 	{
 		Y += 36.f;
-		const FString Hint = TEXT("WASD move | Mouse look | LMB fire | Space jump");
+		const FString HealthText = FString::Printf(TEXT("HP: %.0f"), Player->GetCurrentHealth());
+		DrawText(HealthText, FColor::White, X, Y, GEngine->GetSmallFont(), 1.f);
+		Y += 24.f;
+		const FString Hint = TEXT("WASD | Mouse | LMB throw | Space jump");
 		DrawText(Hint, FColor::Silver, X, Y, GEngine->GetSmallFont(), 1.f);
 	}
 }

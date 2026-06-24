@@ -16,4 +16,13 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void SetupInputComponent() override;
+
+	void OnThrowPressed();
+	void OnMoveForward(float Value);
+	void OnMoveRight(float Value);
+	void OnTurn(float Value);
+	void OnLookUp(float Value);
+	void OnJumpPressed();
+	void OnJumpReleased();
 };

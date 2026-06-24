@@ -6,6 +6,10 @@
 #include "GameFramework/Character.h"
 #include "RuinSweepCharacter.generated.h"
 
+class UCameraComponent;
+class USkeletalMeshComponent;
+class ARuinSweepShuriken;
+
 UCLASS()
 class ARuinSweepCharacter : public ACharacter
 {
@@ -16,37 +20,43 @@ public:
 
 	virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
+	void ThrowShuriken();
+
+	float GetCurrentHealth() const { return CurrentHealth; }
+
+	USkeletalMeshComponent* GetFirstPersonMesh() const { return FirstPersonMesh; }
+
 protected:
 	virtual void BeginPlay() override;
-	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
-	void MoveForward(float Value);
-	void MoveRight(float Value);
-	void Turn(float Value);
-	void LookUp(float Value);
-	void StartFire();
-	void StopFire();
-
-	void FireTick();
+	void SetupCharacterMeshes();
+	FVector GetShurikenSpawnLocation() const;
+	FRotator GetShurikenSpawnRotation() const;
+	FVector GetEyeLocationForThrow() const;
 
 	UPROPERTY(VisibleAnywhere, Category = "RuinSweep")
-	class UCameraComponent* Camera;
+	USkeletalMeshComponent* FirstPersonMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "RuinSweep")
+	UCameraComponent* Camera;
+
+	UPROPERTY(EditDefaultsOnly, Category = "RuinSweep|Combat")
+	TSubclassOf<ARuinSweepShuriken> ShurikenClass;
 
 	UPROPERTY(EditDefaultsOnly, Category = "RuinSweep|Combat")
 	float MaxHealth = 100.f;
 
 	UPROPERTY(EditDefaultsOnly, Category = "RuinSweep|Combat")
-	float AttackDamage = 25.f;
+	float ShurikenDamage = 25.f;
 
 	UPROPERTY(EditDefaultsOnly, Category = "RuinSweep|Combat")
-	float AttackRange = 3000.f;
+	float ShurikenSpeed = 4000.f;
 
 	UPROPERTY(EditDefaultsOnly, Category = "RuinSweep|Combat")
-	float FireInterval = 0.25f;
+	float ThrowInterval = 0.3f;
 
 	UPROPERTY(VisibleAnywhere, Category = "RuinSweep|Combat")
 	float CurrentHealth = 100.f;
 
-	bool bWantsFire = false;
-	float FireCooldown = 0.f;
+	float ThrowCooldown = 0.f;
 };
