@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Unreal
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+*.VC.db
